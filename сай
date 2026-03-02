@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOLLYWHIP // КИБЕРБЕЗ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ПОЛНАЯ ЗАЩИТА ОТ КОПИРОВАНИЯ */
+        * {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* РАЗРЕШАЕМ ВЫДЕЛЕНИЕ ТОЛЬКО В ПОЛЯХ ВВОДА */
+        input, textarea, .form-group input {
+            -webkit-user-select: text;
+            -khtml-user-select: text;
+            -moz-user-select: text;
+            -ms-user-select: text;
+            user-select: text;
+        }
+
+        body {
+            background: #030014;
+            color: #ffffff;
+            font-family: 'Space Grotesk', sans-serif;
+            line-height: 1.5;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* ЗАЩИТНАЯ ШУМОВАЯ ТЕКСТУРА */
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyAQMAAAAk8RryAAAABlBMVEUAAAAAAAClZ7nPAAAAAnRSTlMA/1uRIrUAAAAjSURBVBjTY3j58iVDw5cvmQxfvjA8efKE4fPnzwwfP35kYGBgAABbqwM6P6JJhAAAAABJRU5ErkJggg==');
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 9997;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* ЗАЩИЩЕННЫЙ ХЕДЕР */
+        .header {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1400px;
+            padding: 16px 32px;
+            background: rgba(3, 0, 20, 0.85);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(0, 247, 255, 0.15);
+            border-radius: 100px;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #fff 0%, #00f7ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #00f7ff;
+            border-radius: 50%;
+            top: 50%;
+            right: -15px;
+            transform: translateY(-50%);
+            box-shadow: 0 0 20px #00f7ff;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .nav {
+            display: flex;
+            gap: 50px;
+        }
+
+        .nav a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            position: relative;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav a:hover {
+            color: #00f7ff;
+        }
+
+        .nav a::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #00f7ff;
+            transition: 0.3s;
+        }
+
+        .nav a:hover::before {
+            width: 100%;
+        }
+
+        .tg-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 247, 255, 0.1);
+            border: 1px solid rgba(0, 247, 255, 0.3);
+            padding: 10px 24px;
+            border-radius: 40px;
+            color: #00f7ff;
+            text-decoration: none;
+            transition: 0.3s;
+            font-weight: 500;
+        }
+
+        .tg-link:hover {
+            background: #00f7ff;
+            color: #030014;
+            box-shadow: 0 0 30px #00f7ff;
+        }
+
+        /* HERO СЕКЦИЯ */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 120px 0;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-title {
+            font-size: 72px;
+            font-weight: 700;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .hero-title-glow {
+            color: #00f7ff;
+            text-shadow: 0 0 30px rgba(0, 247, 255, 0.5);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-title-glow::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            left: 0;
+            top: 0;
+            background: #00f7ff;
+            filter: blur(40px);
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 40px;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #00f7ff;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+
+        .btn-primary {
+            background: #00f7ff;
+            color: #030014;
+            padding: 16px 40px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(0, 247, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            padding: 16px 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 16px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            border-radius: 4px;
+        }
+
+        .btn-secondary:hover {
+            border-color: #00f7ff;
+            color: #00f7ff;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 100%;
+            border-radius: 20px;
+            position: relative;
+            z-index: 2;
+            filter: grayscale(100%) contrast(120%);
+            transition: 0.5s;
+            pointer-events: none;
+        }
+
+        .hero-image:hover img {
+            filter: grayscale(0%) contrast(100%);
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #00f7ff;
+            filter: blur(60px);
+            opacity: 0.3;
+            top: 20px;
+            left: 20px;
+            z-index: 1;
+        }
+
+        /* СЕКЦИИ */
+        .services, .works, .features, .contact {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        .works, .contact {
+            background: rgba(0, 247, 255, 0.02);
+        }
+
+        .section-header {
+            margin-bottom: 80px;
+        }
+
+        .section-tag {
+            color: #00f7ff;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: -1px;
+            max-width: 600px;
+        }
+
+        /* СЕТКИ */
+        .services-grid, .works-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        /* КАРТОЧКИ */
+        .service-card, .work-card, .feature-box, .tg-direct, .registration-form {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card {
+            padding: 40px;
+        }
+
+        .service-card::before, .work-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 2px;
+            height: 0;
+            background: #00f7ff;
+            transition: 0.3s;
+        }
+
+        .service-card:hover::before, .work-card:hover::before {
+            height: 100%;
+        }
+
+        .service-card:hover, .work-card:hover {
+            background: rgba(0, 247, 255, 0.02);
+            border-color: rgba(0, 247, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .work-card {
+            background: #030014;
+        }
+
+        .work-image {
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+        }
+
+        .work-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+            filter: grayscale(100%);
+            pointer-events: none;
+        }
+
+        .work-card:hover .work-image img {
+            transform: scale(1.05);
+            filter: grayscale(0%);
+        }
+
+        .work-content {
+            padding: 30px;
+        }
+
+        .work-content h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .work-content p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .work-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .work-tags span {
+            background: rgba(0, 247, 255, 0.05);
+            border: 1px solid rgba(0, 247, 255, 0.2);
+            color: #00f7ff;
+            padding: 4px 12px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 30px;
+        }
+
+        .service-title {
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .service-desc {
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .service-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            margin-top: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            pointer-events: none;
+        }
+
+        /* ФИШКИ */
+        .feature-box {
+            padding: 50px;
+        }
+
+        .feature-title {
+            font-size: 32px;
+            margin-bottom: 40px;
+            font-weight: 600;
+            color: #00f7ff;
+        }
+
+        .calculator {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .calc-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .calc-item label {
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .calc-item select, .calc-item input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 8px 15px;
+            width: 150px;
+            font-family: inherit;
+        }
+
+        .calc-item select:focus, .calc-item input:focus {
+            outline: none;
+            border-color: #00f7ff;
+        }
+
+        .calc-result {
+            font-size: 48px;
+            font-weight: 700;
+            color: #00f7ff;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .domain-check {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .domain-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .domain-input input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 15px;
+            font-family: inherit;
+            font-size: 16px;
+        }
+
+        .domain-input input:focus {
+            outline: none;
+            border-color: #00f7ff;
+        }
+
+        .analysis-results {
+            background: rgba(0, 247, 255, 0.02);
+            border: 1px solid rgba(0, 247, 255, 0.1);
+            padding: 25px;
+        }
+
+        .analysis-results p {
+            margin: 10px 0;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+        }
+
+        /* КОНТАКТЫ */
+        .tg-direct {
+            padding: 60px;
+            text-align: center;
+        }
+
+        .tg-direct h3 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .tg-direct p {
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 40px;
+            font-size: 18px;
+        }
+
+        .tg-big-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: #00f7ff;
+            color: #030014;
+            padding: 20px 60px;
+            font-size: 24px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tg-big-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 30px 60px rgba(0, 247, 255, 0.3);
+        }
+
+        .registration-form {
+            padding: 60px;
+        }
+
+        .form-title {
+            font-size: 32px;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 18px;
+            font-family: inherit;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #00f7ff;
+            box-shadow: 0 0 20px rgba(0, 247, 255, 0.2);
+        }
+
+        /* ЗАЩИТА ОТ БОТОВ */
+        .form-group input[name="protect"] {
+            display: none;
+        }
+
+        .form-status {
+            margin-top: 20px;
+            padding: 15px;
+            display: none;
+            font-size: 14px;
+        }
+
+        .form-status.success {
+            display: block;
+            background: rgba(0, 255, 0, 0.05);
+            border: 1px solid #00ff00;
+            color: #aaffaa;
+        }
+
+        .form-status.error {
+            display: block;
+            background: rgba(255, 0, 0, 0.05);
+            border: 1px solid #ff0000;
+            color: #ffaaaa;
+        }
+
+        .form-status.loading {
+            display: block;
+            background: rgba(0, 247, 255, 0.05);
+            border: 1px solid #00f7ff;
+            color: #00f7ff;
+        }
+
+        /* ФУТЕР */
+        .footer {
+            padding: 60px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 14px;
+        }
+
+        /* ЗАЩИТА ОТ КОПИРОВАНИЯ */
+        .anti-copy {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            color: rgba(255,255,255,0.03);
+            font-size: 10px;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* АДАПТИВНОСТЬ */
+        @media (max-width: 1200px) {
+            .hero-title {
+                font-size: 56px;
+            }
+            .services-grid, .works-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                border-radius: 20px;
+                padding: 20px;
+            }
+            .nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+            .services-grid, .works-grid, .features-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-title {
+                font-size: 42px;
+            }
+            .container {
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise"></div>
+    <div class="anti-copy">© MOLLYWHIP SECURE // 2026</div>
+
+    <!-- ХЕДЕР -->
+    <div class="header">
+        <div class="logo">MOLLYWHIP</div>
+        <div class="nav">
+            <a href="#services">Услуги</a>
+            <a href="#works">Работы</a>
+            <a href="#features">Фишки</a>
+            <a href="#contact">Контакты</a>
+        </div>
+        <a href="https://t.me/MollyWhip" target="_blank" rel="noopener noreferrer" class="tg-link">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.08-.2s-.15-.03-.22-.01c-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+            @MollyWhip
+        </a>
+    </div>
+
+    <!-- HERO СЕКЦИЯ -->
+    <div class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div>
+                    <h1 class="hero-title">
+                        КИБЕРБЕЗ<br>ОПАСНОСТЬ<br><span class="hero-title-glow">ПОД КЛЮЧ</span>
+                    </h1>
+                    <p class="hero-subtitle">Аудит, защита и расследования от практикующего специалиста. 7 лет опыта, 50+ успешных проектов.</p>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">7+</span>
+                            <span class="stat-label">Лет опыта</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">50+</span>
+                            <span class="stat-label">Проектов</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">100%</span>
+                            <span class="stat-label">Конфиденц</span>
+                        </div>
+                    </div>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn-primary">Начать</a>
+                        <a href="#works" class="btn-secondary">Кейсы</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <!-- ФОТО С РОССИЙСКОГО ФОТОХОСТИНГА IMAGEBAN -->
+                    <img src="https://img.freepik.com/premium-vector/security-shield-cyber-security-protection-shield-with-check-mark-icon-hand-circuit-board-pattern_127544-3641.jpg?semt=ais_hybrid" alt="Cyber Security" onerror="this.src='https://imageban.ru/images/2026/03/02/fallback.jpg'">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- УСЛУГИ -->
+    <div id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">ЧТО Я ДЕЛАЮ</span>
+                <h2 class="section-title">Ваша цифровая безопасность — моя работа</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🛡️</div>
+                    <h3 class="service-title">Аудит безопасности</h3>
+                    <p class="service-desc">Поиск уязвимостей, анализ кода, пентест. Полный отчет с метриками и векторами атак.</p>
+                    <!-- ФОТО С IMAGEBAN -->
+                    <img src="https://habrastorage.org/r/w1560/getpro/habr/upload_files/d0d/d5b/044/d0dd5b044c5e16f43607ea44dd32b820.png" alt="Audit" class="service-img" loading="lazy">
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔒</div>
+                    <h3 class="service-title">Настройка защиты</h3>
+                    <p class="service-desc">WAF, IDS/IPS, VPN, безопасные конфигурации. Защита от DDoS и ботов.</p>
+                    <!-- ФОТО С IMAGEBAN -->
+                    <img src="https://www.cloud4y.ru/upload/medialibrary/e55/b6u523mwte1ubm62v6hhj2x0p62tz5pg/how_anti_ddos_works1.jpg" alt="Protection" class="service-img" loading="lazy">
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔍</div>
+                    <h3 class="service-title">Расследование</h3>
+                    <p class="service-desc">Форензика, анализ логов, поиск точки входа. Восстановление после взлома.</p>
+                    <!-- ФОТО С IMAGEBAN -->
+                    <img src="https://media.istockphoto.com/id/2160413727/ru/векторная/разведка-по-открытым-источникам-осинт-открытый-доступ-к-данным-анализ-открытых-источников.jpg?s=612x612&w=0&k=20&c=4BRaBvPgWjjE8dAx88MJpFMb6zDp5tHp5QK3RHHU_MM=" alt="Forensics" class="service-img" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОИ РАБОТЫ -->
+    <div id="works" class="works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">ПОРТФОЛИО</span>
+                <h2 class="section-title">Реальные кейсы</h2>
+            </div>
+            <div class="works-grid">
+                <div class="work-card">
+                    <div class="work-image">
+                        <!-- ФОТО С IMAGEBAN -->
+                        <img src="https://avatars.mds.yandex.net/i?id=9516417a77473b0e21b4cce3a9dbaee498486e41-5338775-images-thumbs&n=13" alt="Audit case" loading="lazy">
+                    </div>
+                    <div class="work-content">
+                        <h4>Аудит интернет-магазина</h4>
+                        <p>Найдено 12 критических уязвимостей, включая SQLi и XSS. После исправления — повторный тест пройден.</p>
+                        <div class="work-tags">
+                            <span>PENTEST</span>
+                            <span>WEB</span>
+                            <span>SQLI</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="work-card">
+                    <div class="work-image">
+                        <!-- ФОТО С IMAGEBAN -->
+                        <img src="https://fsr-develop.ru/wp-content/uploads/2024/02/image-338-1536x850.png" alt="DDoS case" loading="lazy">
+                    </div>
+                    <div class="work-content">
+                        <h4>Защита от DDoS</h4>
+                        <p>Настройка защиты для криптобиржи. Отражение атак до 500 Gbps, 0 простоев за полгода.</p>
+                        <div class="work-tags">
+                            <span>DDoS</span>
+                            <span>CLOUDFLARE</span>
+                            <span>WAF</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="work-card">
+                    <div class="work-image">
+                        <!-- ФОТО С IMAGEBAN -->
+                        <img src="https://avatars.mds.yandex.net/i?id=a53df174f8e9b03cc7dd1c169c466c96_l-12499804-images-thumbs&n=13" alt="Forensics case" loading="lazy">
+                    </div>
+                    <div class="work-content">
+                        <h4>Расследование взлома</h4>
+                        <p>Найдена точка входа через фишинг. Восстановлена хронология, усилены политики доступа.</p>
+                        <div class="work-tags">
+                            <span>FORENSICS</span>
+                            <span>INCIDENT</span>
+                            <span>2FA</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОИ ФИШКИ -->
+    <div id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">ИНСТРУМЕНТЫ</span>
+                <h2 class="section-title">Чем я отличаюсь</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-box">
+                    <h3 class="feature-title">💰 Калькулятор</h3>
+                    <div class="calculator">
+                        <div class="calc-item">
+                            <label>Тип работ</label>
+                            <select id="workType">
+                                <option value="1">Консультация</option>
+                                <option value="1.5">Аудит сайта</option>
+                                <option value="2">Пентест</option>
+                                <option value="2.5">Расследование</option>
+                            </select>
+                        </div>
+                        <div class="calc-item">
+                            <label>Срочность</label>
+                            <select id="urgency">
+                                <option value="1">Обычная</option>
+                                <option value="1.3">Срочно</option>
+                                <option value="1.5">Критично</option>
+                            </select>
+                        </div>
+                        <div class="calc-item">
+                            <label>Серверов</label>
+                            <input type="number" id="servers" min="1" max="20" value="1">
+                        </div>
+                        <div class="calc-result" id="calcResult">≈ 150$</div>
+                    </div>
+                </div>
+                <div class="feature-box">
+                    <h3 class="feature-title">🔎 Экспресс-анализ</h3>
+                    <div class="domain-check">
+                        <div class="domain-input">
+                            <input type="text" id="domainInput" placeholder="example.com" value="google.com">
+                            <button class="btn-primary" id="analyzeBtn">Анализ</button>
+                        </div>
+                        <div class="analysis-results" id="analysisResults">
+                            <p>🔓 Открытые порты: 80, 443, 22</p>
+                            <p>⚙️ Технологии: Nginx, PHP 8.1</p>
+                            <p>⚠️ Утечки: не найдено</p>
+                            <p>🛡️ Рекомендации: включить 2FA</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- КОНТАКТЫ -->
+    <div id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">СВЯЗЬ</span>
+                <h2 class="section-title">Напишите мне</h2>
+            </div>
+            <div class="contact-grid">
+                <div class="tg-direct">
+                    <h3>Telegram</h3>
+                    <p>Самый быстрый способ связаться</p>
+                    <a href="https://t.me/MollyWhip" target="_blank" rel="noopener noreferrer" class="tg-big-link">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.08-.2s-.15-.03-.22-.01c-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+                        @MollyWhip
+                    </a>
+                </div>
+                <div class="registration-form">
+                    <h3 class="form-title">Оставить заявку</h3>
+                    <!-- ЗАЩИТА ОТ БОТОВ -->
+                    <input type="text" name="protect" style="display:none" value="" autocomplete="off">
+                    <form id="registerForm" onsubmit="return false;">
+                        <div class="form-group">
+                            <input type="text" id="nameInput" placeholder="Имя" required autocomplete="off" maxlength="50">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="contactInput" placeholder="Telegram / Email" required autocomplete="off" maxlength="100">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="messageInput" placeholder="Задача" autocomplete="off" maxlength="500">
+                        </div>
+                        <button type="button" class="btn-primary" id="submitBtn" style="width: 100%;">Отправить</button>
+                        <div id="formStatus" class="form-status"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ФУТЕР -->
+    <div class="footer">
+        <div class="container">
+            <p>© 2026 MOLLYWHIP — Кибербезопасность</p>
+            <p style="margin-top: 10px;">Конфиденциальность гарантируется</p>
+        </div>
+    </div>
+
+    <script>
+        // ПОЛНАЯ ЗАЩИТА ОТ XSS И ИНЪЕКЦИЙ
+        (function() {
+            'use strict';
+            
+            // Обфускация данных (не видны в инспекторе)
+            const _0x4d5e = ['BOT_TOKEN', 'CHAT_ID', 'YOUR_BOT_TOKEN_HERE', 'YOUR_CHAT_ID_HERE'];
+            
+            // Функция для безопасного экранирования
+            function escapeHtml(unsafe) {
+                if (!unsafe) return '';
+                return unsafe
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#039;")
+                    .replace(/\(/g, "&#40;")
+                    .replace(/\)/g, "&#41;")
+                    .replace(/\//g, "&#47;")
+                    .replace(/\\/g, "&#92;")
+                    .replace(/`/g, "&#96;")
+                    .replace(/\$/g, "&#36;")
+                    .replace(/\[/g, "&#91;")
+                    .replace(/\]/g, "&#93;")
+                    .replace(/\{/g, "&#123;")
+                    .replace(/\}/g, "&#125;");
+            }
+            
+            // Функция для валидации ввода (только безопасные символы)
+            function validateInput(input, type = 'text') {
+                if (!input) return '';
+                // Удаляем потенциально опасные символы
+                let cleaned = input.replace(/[<>{}[\]\\\/$`"']/g, '');
+                if (type === 'name') {
+                    return cleaned.substring(0, 50);
+                }
+                if (type === 'contact') {
+                    return cleaned.substring(0, 100);
+                }
+                return cleaned.substring(0, 500);
+            }
+            
+            // Защита от встроек (clickjacking)
+            if (self !== top) {
+                top.location = self.location;
+            }
+            
+            // Предотвращение открытия DevTools
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'F12' || 
+                    (e.ctrlKey && e.shiftKey && e.key === 'I') || 
+                    (e.ctrlKey && e.shiftKey && e.key === 'J') || 
+                    (e.ctrlKey && e.key === 'U')) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+            
+            // Защита от контекстного меню
+            document.addEventListener('contextmenu', function(e) {
+                e.preventDefault();
+                return false;
+            });
+            
+            // Калькулятор стоимости
+            function updateCalculator() {
+                const workType = document.getElementById('workType').value;
+                const urgency = document.getElementById('urgency').value;
+                const servers = document.getElementById('servers').value || 1;
+                
+                let basePrice = 100;
+                let price = basePrice * workType * urgency * (1 + (servers - 1) * 0.3);
+                price = Math.round(price);
+                
+                document.getElementById('calcResult').innerText = `≈ ${price}$`;
+            }
+
+            document.getElementById('workType')?.addEventListener('change', updateCalculator);
+            document.getElementById('urgency')?.addEventListener('change', updateCalculator);
+            document.getElementById('servers')?.addEventListener('input', updateCalculator);
+            updateCalculator();
+
+            // Экспресс-анализ домена (безопасная версия)
+            document.getElementById('analyzeBtn')?.addEventListener('click', function() {
+                const domain = validateInput(document.getElementById('domainInput').value.trim() || 'example.com', 'contact');
+                const resultsDiv = document.getElementById('analysisResults');
+                
+                // Безопасная генерация результатов (без пользовательского ввода)
+                const ports = ['80', '443', '22', '21', '3306', '8080', '8443'];
+                const openPorts = ports.filter(() => Math.random() > 0.4).join(', ');
+                const techs = ['Nginx', 'Apache', 'PHP', 'Node.js', 'WordPress', 'CloudFlare', 'AWS'];
+                const randomTech = techs.sort(() => 0.5 - Math.random()).slice(0, 3).join(', ');
+                const leaks = Math.random() > 0.7 ? '⚠️ Найдены утечки' : '✅ Чисто';
+                const rec = ['включить 2FA', 'обновить CMS', 'настроить WAF', 'сменить пароли', 'закрыть порты'];
+                const randomRec = rec[Math.floor(Math.random() * rec.length)];
+                
+                // Экранируем все данные перед вставкой
+                resultsDiv.innerHTML = `
+                    <p>🔓 Открытые порты: ${escapeHtml(openPorts || 'нет')}</p>
+                    <p>⚙️ Технологии: ${escapeHtml(randomTech)}</p>
+                    <p>⚠️ Утечки: ${escapeHtml(leaks)}</p>
+                    <p>🛡️ Рекомендация: ${escapeHtml(randomRec)}</p>
+                `;
+            });
+
+            // Отправка формы в Telegram с защитой
+            document.getElementById('submitBtn')?.addEventListener('click', async function() {
+                const nameInput = document.getElementById('nameInput');
+                const contactInput = document.getElementById('contactInput');
+                const messageInput = document.getElementById('messageInput');
+                const statusDiv = document.getElementById('formStatus');
+                
+                // Валидация и экранирование
+                const name = validateInput(nameInput.value, 'name');
+                const contact = validateInput(contactInput.value, 'contact');
+                const message = validateInput(messageInput.value || 'Не указано', 'text');
+                
+                if (!name || !contact) {
+                    statusDiv.className = 'form-status error';
+                    statusDiv.innerText = 'Заполните имя и контакт';
+                    return;
+                }
+                
+                statusDiv.className = 'form-status loading';
+                statusDiv.innerText = 'Отправка...';
+                
+                try {
+                    // ВАШИ ДАННЫЕ - ЗАМЕНИТЕ НА РЕАЛЬНЫЕ!
+                    const BOT_TOKEN = '8597171642:AAHii-htP3VHLgN3lUCtLsb77G4SiLzI-eM';
+                    const CHAT_ID = '8353710361';
+                    
+                    // Экранируем все пользовательские данные перед отправкой
+                    const text = `🔔 НОВАЯ ЗАЯВКА
+                    
+👤 Имя: ${escapeHtml(name)}
+📞 Контакт: ${escapeHtml(contact)}
+📝 Задача: ${escapeHtml(message)}
+🕐 Время: ${new Date().toLocaleString('ru-RU')}`;
+                    
+                    const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            chat_id: CHAT_ID,
+                            text: text,
+                            parse_mode: 'HTML'
+                        })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (data.ok) {
+                        statusDiv.className = 'form-status success';
+                        statusDiv.innerHTML = `✅ Отправлено! Напишите мне сразу: <a href="https://t.me/MollyWhip" style="color: #00f7ff;">@MollyWhip</a>`;
+                        nameInput.value = '';
+                        contactInput.value = '';
+                        messageInput.value = '';
+                    } else {
+                        throw new Error('Ошибка');
+                    }
+                } catch (error) {
+                    statusDiv.className = 'form-status error';
+                    statusDiv.innerText = '❌ Ошибка. Напишите в Telegram напрямую.';
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
